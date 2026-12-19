@@ -4,13 +4,14 @@ import { Icon } from "@/components/Icon";
 import { InviteToSpeakButton } from "@/components/InviteToSpeakButton";
 import { bio, profile, speakingFormats, speakingTopics, whatsappFor } from "@/content/portfolio";
 import { pageMetadata } from "@/lib/site-url";
+import { pageGraph } from "@/lib/structured-data";
+import { JsonLd } from "@/components/JsonLd";
 
-export const metadata = pageMetadata({
-  title: "Media Kit & Speaking",
-  description:
-    "Biographies, professional title, speaking formats, talk topics, and contact details for event organisers and media working with Mahesh Ravindra.",
-  path: "/media-kit",
-});
+const pageTitle = "Media Kit & Speaking";
+const pageDescription =
+  "Biographies, professional title, speaking formats, talk topics, and contact details for event organisers and media working with Mahesh Ravindra.";
+
+export const metadata = pageMetadata({ title: pageTitle, description: pageDescription, path: "/media-kit" });
 
 const wordCount = (text: string) => text.trim().split(/\s+/).length;
 
@@ -36,6 +37,15 @@ export default function MediaKitPage() {
 
   return (
     <main id="main-content" tabIndex={-1}>
+      <JsonLd
+        data={pageGraph({
+          path: "/media-kit",
+          name: pageTitle,
+          description: pageDescription,
+          type: "AboutPage",
+          crumbs: [{ name: pageTitle, path: "/media-kit" }],
+        })}
+      />
       <section className="hero kit-hero" aria-labelledby="media-kit-title">
         <div className="container kit-hero-grid">
           <div className="hero-copy">

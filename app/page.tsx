@@ -6,7 +6,7 @@ import { Ecosystem } from "@/components/Ecosystem";
 import { ExperienceTimeline } from "@/components/ExperienceTimeline";
 import { Expertise } from "@/components/Expertise";
 import { Hero } from "@/components/Hero";
-import { PersonJsonLd } from "@/components/PersonJsonLd";
+import { JsonLd } from "@/components/JsonLd";
 import { Products } from "@/components/Products";
 import { Purpose } from "@/components/Purpose";
 import { Qualifications } from "@/components/Qualifications";
@@ -15,11 +15,12 @@ import { SectionSpy } from "@/components/SectionSpy";
 import { Snapshot } from "@/components/Snapshot";
 import { Speaking } from "@/components/Speaking";
 import { Work } from "@/components/Work";
+import { homeGraph } from "@/lib/structured-data";
 
 export default function Home() {
   return (
     <main id="main-content" tabIndex={-1}>
-      <PersonJsonLd />
+      <JsonLd data={homeGraph()} />
       <SectionSpy />
       <Hero />
       <Snapshot />

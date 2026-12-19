@@ -29,6 +29,8 @@ All passing on the production build:
 
 Before launch: set `SITE_URL` and `ALLOW_INDEXING=true` on the production deployment (see `.env.example`); until then robots and `noindex` keep the site out of search. Measure Core Web Vitals once hosted.
 
+To get indexed after launch: add the domain in Google Search Console and Bing Webmaster Tools, put their HTML-tag tokens in `GOOGLE_SITE_VERIFICATION` / `BING_SITE_VERIFICATION`, redeploy, verify, then submit `https://<domain>/sitemap.xml` in both and request indexing for the homepage. Check structured data with Google's Rich Results Test (ProfilePage, BreadcrumbList). Adding a real LinkedIn URL (`profile.linkedinUrl`) feeds `sameAs`, which helps search engines tie the site to Mahesh's other profiles.
+
 ## Added beyond the brief
 
 - MR favicon and Apple touch icon (`app/icon.tsx`, `app/apple-icon.tsx`), replacing the scaffold favicon.

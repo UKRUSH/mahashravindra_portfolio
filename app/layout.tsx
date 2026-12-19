@@ -4,7 +4,7 @@ import { MailtoFallback } from "@/components/MailtoFallback";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { whatsappFor } from "@/content/portfolio";
-import { allowIndexing, hasSiteUrl, siteUrl } from "@/lib/site-url";
+import { allowIndexing, baseOpenGraph, hasSiteUrl, siteUrl, siteVerification } from "@/lib/site-url";
 import { themeScript } from "@/lib/theme";
 import "./globals.css";
 
@@ -15,8 +15,9 @@ const inter = Inter({
 });
 
 const defaultTitle = "Mahesh Ravindra — Business Strategy & AI Leadership";
+// Brief §12.1 wording, with the location added for local search intent.
 const defaultDescription =
-  "Explore Mahesh Ravindra's work in business architecture, AI automation, corporate growth, and BIZmaster Solutions.";
+  "Mahesh Ravindra, Founder & CEO of BIZmaster Solutions in Colombo, Sri Lanka. Explore his work in business architecture, AI automation, and corporate growth.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -25,18 +26,42 @@ export const metadata: Metadata = {
     template: "%s — Mahesh Ravindra",
   },
   description: defaultDescription,
-  authors: [{ name: "Mahesh Ravindra" }],
+  applicationName: "Mahesh Ravindra",
+  authors: [{ name: "Mahesh Ravindra", ...(hasSiteUrl && { url: siteUrl }) }],
+  creator: "Mahesh Ravindra",
+  publisher: "Mahesh Ravindra",
+  category: "business",
+  keywords: [
+    "Mahesh Ravindra",
+    "BIZmaster Solutions",
+    "AI automation Sri Lanka",
+    "business strategy consultant Sri Lanka",
+    "AI business transformation",
+    "agentic ERP",
+    "SME growth",
+    "keynote speaker AI Sri Lanka",
+  ],
   ...(hasSiteUrl && { alternates: { canonical: "/" } }),
   openGraph: {
-    type: "website",
-    siteName: "Mahesh Ravindra",
+    type: "profile",
+    firstName: "Mahesh",
+    lastName: "Ravindra",
+    ...baseOpenGraph,
     title: defaultTitle,
     description: defaultDescription,
     url: "/",
   },
-  twitter: { card: "summary_large_image" },
-  // Previews and unconfigured deployments stay out of search results.
-  robots: allowIndexing ? { index: true, follow: true } : { index: false, follow: false },
+  twitter: { card: "summary_large_image", title: defaultTitle, description: defaultDescription },
+  // Previews and unconfigured deployments stay out of search results. On
+  // indexed builds, allow large image previews and full-length snippets.
+  robots: allowIndexing
+    ? {
+        index: true,
+        follow: true,
+        googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+      }
+    : { index: false, follow: false },
+  verification: siteVerification,
 };
 
 export const viewport: Viewport = {

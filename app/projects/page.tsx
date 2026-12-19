@@ -1,18 +1,28 @@
 import { Icon } from "@/components/Icon";
 import { ProjectFilter } from "@/components/ProjectFilter";
 import { emailFor } from "@/content/portfolio";
+import { JsonLd } from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/site-url";
+import { pageGraph } from "@/lib/structured-data";
 
-export const metadata = pageMetadata({
-  title: "Projects & Ventures",
-  description:
-    "AI platforms, enterprise automation, public- and private-sector engagements, partnerships, and sustainable ventures led or developed by Mahesh Ravindra.",
-  path: "/projects",
-});
+const title = "Projects & Ventures";
+const description =
+  "AI platforms, enterprise automation, public- and private-sector engagements, partnerships, and sustainable ventures led or developed by Mahesh Ravindra.";
+
+export const metadata = pageMetadata({ title, description, path: "/projects" });
 
 export default function ProjectsPage() {
   return (
     <main id="main-content" tabIndex={-1}>
+      <JsonLd
+        data={pageGraph({
+          path: "/projects",
+          name: title,
+          description,
+          type: "CollectionPage",
+          crumbs: [{ name: title, path: "/projects" }],
+        })}
+      />
       <section className="page-intro" aria-labelledby="projects-title">
         <div className="container">
           <p className="eyebrow">Projects & ventures</p>

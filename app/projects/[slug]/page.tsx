@@ -4,7 +4,9 @@ import { notFound } from "next/navigation";
 import { Icon } from "@/components/Icon";
 import { ProjectCard } from "@/components/ProjectCard";
 import { emailFor, getProject, projects } from "@/content/portfolio";
+import { JsonLd } from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/site-url";
+import { pageGraph } from "@/lib/structured-data";
 
 // Every project is prerendered. Unknown slugs render on demand and hit
 // notFound() (dynamicParams is unavailable with cacheComponents).
@@ -15,7 +17,17 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/projects/[slug]">): Promise<Metadata> {
   const project = getProject((await params).slug);
   if (!project) return {};
-  return pageMetadata({ title: project.title, description: project.summary, path: `/projects/${project.slug}` });
+  return pageMetadata({
+    title: project.title,
+    description: project.summary,
+    path: `/projects/${project.slug}`,
+    image: {
+      url: `/projects/${project.slug}/opengraph-image`,
+      width: 1200,
+      height: 630,
+      alt: `${project.title} — Mahesh Ravindra, BIZmaster Solutions`,
+    },
+  });
 }
 
 /**
@@ -33,6 +45,17 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
   return (
     <main id="main-content" tabIndex={-1}>
+      <JsonLd
+        data={pageGraph({
+          path: `/projects/${project.slug}`,
+          name: project.title,
+          description: project.summary,
+          crumbs: [
+            { name: "Projects & Ventures", path: "/projects" },
+            { name: project.title, path: `/projects/${project.slug}` },
+          ],
+        })}
+      />
       <section className="page-intro" aria-labelledby="project-title">
         <div className="container">
           <nav className="breadcrumb" aria-label="Breadcrumb">
