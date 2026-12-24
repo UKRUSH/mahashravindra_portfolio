@@ -43,15 +43,15 @@ export const profile = {
   location: "Colombo, Sri Lanka",
   nationality: "Sri Lankan",
   languages: ["English", "Sinhala"],
-  email: "mahesh.rajasinha22@gmail.com",
+  email: "mahesh@bizmastersolutions.lk",
   companyUrl: "https://bizmastersolutions.lk/",
   companyUrlLabel: "bizmastersolutions.lk",
   phones: [
     { label: "+94 777 960 231", href: "tel:+94777960231", kind: "Primary" },
     { label: "+94 77 960 1192", href: "tel:+94779601192", kind: "Secondary" },
   ],
-  // Hidden until the owner supplies real values (brief §1.3, §6).
-  linkedinUrl: null as string | null,
+  // Supplied by the owner (25 December 2026).
+  linkedinUrl: "https://www.linkedin.com/in/mahesh-ravindra/" as string | null,
   // Confirmed by the owner as WhatsApp-enabled (9 October 2026).
   whatsappNumber: "+94 777 960 231" as string | null,
   // Owner-supplied studio headshot (11 October 2026).
